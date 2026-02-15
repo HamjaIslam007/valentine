@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: #ffd6e8;
+    overflow: hidden;
+}
+
+/* ---------- PAGE 1 ---------- */
+#page1 {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+#page1::before {
+    content: "❤ ❤ ❤ ❤ ❤ ❤";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    font-size: 60px;
+    opacity: 0.1;
+    filter: blur(3px);
+}
+
+.sticker {
+    width: 150px;
+    margin-bottom: 15px;
+    z-index: 1;
+}
+
+h1 {
+    color: #b30059;
+    margin: 15px;
+    z-index: 1;
+}
+
+.buttons {
+    display: flex;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+button {
+    padding: 14px 34px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+}
+
+/* YES */
+#yesBtn {
+    background: #2ecc71;
+    color: white;
+}
+
+/* NO */
+#noBtn {
+    background: #e74c3c;
+    color: white;
+    position: relative;
+    pointer-events: none; /* impossible to click */
+    transition: transform 0.8s ease; /* smooth & slow */
+}
+
+/* ---------- PAGE 2 ---------- */
+#page2 {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(#ffe6f2, #ffcce6);
+    text-align: center;
+    padding-top: 140px;
+    overflow: hidden;
+}
+
+#page2 h1 {
+    font-size: 40px;
+    color: #ff0066;
+    text-shadow: 0 0 15px #ff99cc;
+}
+
+/* ---------- FLOWERS ---------- */
+.flower {
+    position: absolute;
+    top: -40px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <img src="https://png.pngtree.com/png-clipart/20250124/original/pngtree-luxurious-red-rose-bouquet-tied-with-satin-ribbon-png-image_20326684.png"
+         class="sticker"
+         alt="Rose Bouquet">
+
+    <h1>Dear Rose, will you be my Valentine? 💕</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+    <h1>🎉 Congratulations! 🌸</h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/7602/7602842.png"
+         class="sticker"
+         alt="Rose Bouquet">
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+/* YES BUTTON */
+yesBtn.addEventListener("click", () => {
+    page1.style.display = "none";
+    page2.style.display = "block";
+    createFlowers();
+});
+
+/* NO BUTTON SLIPS AWAY IN ANY DIRECTION */
+document.addEventListener("mousemove", evade);
+document.addEventListener("touchmove", evade);
+
+function evade(e) {
+    const rect = noBtn.getBoundingClientRect();
+    const x = e.touches ? e.touches[0].clientX : e.clientX;
+    const y = e.touches ? e.touches[0].clientY : e.clientY;
+
+    const distance = Math.hypot(
+        x - (rect.left + rect.width / 2),
+        y - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 120) {
+        const maxX = 180;
+        const maxY = 120;
+
+        const moveX = (Math.random() * maxX * 2) - maxX;
+        const moveY = (Math.random() * maxY * 2) - maxY;
+
+        noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    }
+}
+
+/* FLOWER RAIN */
+function createFlowers() {
+    for (let i = 0; i < 35; i++) {
+        const flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(flower);
+    }
+}
+</script>
+
+</body>
+</html>
